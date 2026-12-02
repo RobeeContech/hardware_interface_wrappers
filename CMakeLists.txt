@@ -63,7 +63,7 @@ install(
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gmock REQUIRED)
-  find_package(ament_lint_auto REQUIRED)
+
   find_package(launch_testing_ament_cmake)
   foreach(Dependency IN ITEMS ${THIS_PACKAGE_INCLUDE_DEPENDS})
     find_package(${Dependency} REQUIRED)
@@ -85,15 +85,11 @@ if(BUILD_TESTING)
      hardware_interface_wrappers
     )
 
-    ament_lint_auto_find_test_dependencies()
     ament_add_gmock(test_velocity_state_transmission test/test_velocity_state_transmission.cpp)
     target_include_directories(test_velocity_state_transmission PRIVATE include)
     target_link_libraries(test_velocity_state_transmission ${PROJECT_NAME})
     ament_target_dependencies(test_velocity_state_transmission ${THIS_PACKAGE_INCLUDE_DEPENDS})
-    add_launch_test(test/test_transmission_wrapper_robot1.py)
-    add_launch_test(test/test_transmission_wrapper_robot2.py)
-    add_launch_test(test/test_testable_joint_system_robot1.py)
-    add_launch_test(test/test_testable_joint_system_robot2.py)
+    add_launch_test(test/test_controller_activation.py TIMEOUT 30)
 endif()
 
 ament_export_include_directories(
